@@ -1,8 +1,8 @@
-"""Single source of truth for the GLM-5.3-Flash LoRA run .
+"""Single source of truth for the GLM-5.3-Flash LoRA run.
 
-train_lora.py (--preset glm), smoke_glm.py and eval_glm.py all import from here,
+train_lora.py (--preset glm), run_glm.py and eval_glm.py all import from here,
 so pinned values, loading, LoRA attachment and the attention guard cannot drift apart.
-torch / peft are imported lazily so the notebook dry-run works without a GPU.
+torch / peft are imported lazily so the CPU dry-run works without a GPU.
 """
 import contextlib
 import hashlib

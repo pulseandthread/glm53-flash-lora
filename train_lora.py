@@ -75,7 +75,7 @@ def encode_thread(tok, row, system, max_len, stats, tkw, require_thinking=False)
         if not m.get("train", True):
             stats["context_only"] += 1
             continue
-        reply_only = m.get("learn") == "reply_only"      # June: learn his words, not the misfired thinking
+        reply_only = m.get("learn") == "reply_only"      # learn the reply only, masking reasoning
         if require_thinking and not reply_only and not m.get("reasoning_content"):
             stats["no_thinking_context_only"] += 1   # would teach an empty <think></think>
             continue

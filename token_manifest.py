@@ -1,4 +1,4 @@
-"""Post-tokenization manifest for a training set (Voss review, point 1 + 3).
+"""Post-tokenization manifest for a training set.
 
 For every example: total tokens, learned tokens, truncation, and every learned span
 checked at TOKEN-ID level: the token before the span must be the generation prompt's

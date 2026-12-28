@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# G1 + G2 of README.md: pinned environment, pinned downloads, offline checks.
+# Pinned environment, pinned downloads, and offline dry-run checks.
 # Run from /workspace/recipe (this folder uploaded there). Needs HF_TOKEN in the environment
-# (you type:  export HF_TOKEN=...  in the pod shell - never pasted into chat).
+# (export HF_TOKEN=... in the pod shell — never commit or share it).
 set -euo pipefail
 cd /workspace/recipe
 mkdir -p /workspace/logs
@@ -92,7 +92,7 @@ print("G2 PASS")
 PY
 
 # ---- offline re-check on the pod (CPU, seconds) ------------------------------
-log "manifest on pod (must equal notebook)"
+log "manifest on pod (compare against local dry-run)"
 python3 token_manifest.py --tok /workspace/glm_tokenizer --template /workspace/glm_tokenizer/chat_template.jinja \
   --kwargs glm_template_kwargs.json --system system_prompt.txt \
   --data ${DATA:-data}/train.jsonl ${DATA:-data}/heldout.jsonl --max-len 10240 --grad-accum 2 \

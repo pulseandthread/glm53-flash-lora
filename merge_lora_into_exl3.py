@@ -149,7 +149,9 @@ def main():
             h2, base2 = read_header(dst)
             if h2 != h or base2 != base:
                 raise SystemExit(f"{fname}: header changed - abort")
-            sums.append(f"{hashlib.sha256(open(dst, 'rb').read()).hexdigest()}  {fname}")
+            with open(dst, "rb") as hf:
+                digest = hashlib.file_digest(hf, "sha256").hexdigest()
+            sums.append(f"{digest}  {fname}")
         print(f"  {fname}: {len(names)} tensors {'checked' if a.dry_run else 'merged'}")
 
     def q(key, f):
